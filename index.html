@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Préstamos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">Herramienta Financiera</div>
+    <h1>Calculadora de<br><em>Préstamos</em></h1>
+    <div class="header-line"></div>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="form-card">
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Monto del Préstamo</label>
+        <div class="input-group">
+          <input type="text" id="monto" placeholder="50,000" inputmode="decimal">
+          <span class="unit">USD $</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tasa de Interés Anual</label>
+        <div class="input-group">
+          <input type="text" id="tasa" placeholder="12.5" inputmode="decimal">
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Cantidad de Meses</label>
+        <div class="input-group">
+          <input type="text" id="meses" placeholder="60" inputmode="numeric">
+          <span class="unit">meses</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mensaje de error -->
+    <div class="error-box" id="errorBox">⚠ &nbsp;<span id="errorText"></span></div>
+
+    <!-- Botones -->
+    <div class="btn-row">
+      <button class="btn btn-calc" onclick="calcular()">Calcular</button>
+      <button class="btn btn-clear" onclick="limpiar()">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div class="results-section" id="resultsSection">
+
+    <!-- Tarjetas de resumen -->
+    <div class="results-header"><span>Resumen</span></div>
+
+    <div class="results-grid">
+      <div class="result-tile result-tile-highlight">
+        <span class="result-tile-label">Cuota Mensual</span>
+        <span class="result-tile-value" id="rCuota">—</span>
+        <span class="result-tile-sub">por mes</span>
+      </div>
+      <div class="result-tile result-tile-reseda">
+        <span class="result-tile-label">N° de Cuotas</span>
+        <span class="result-tile-value" id="rMeses">—</span>
+        <span class="result-tile-sub">pagos</span>
+      </div>
+      <div class="result-tile result-tile-pink">
+        <span class="result-tile-label">Interés Total</span>
+        <span class="result-tile-value" id="rInteres">—</span>
+        <span class="result-tile-sub">costo financiero</span>
+      </div>
+      <div class="result-tile result-tile-light">
+        <span class="result-tile-label">Total a Pagar</span>
+        <span class="result-tile-value" id="rTotal">—</span>
+        <span class="result-tile-sub">capital + intereses</span>
+      </div>
+    </div>
+
+    <!-- Tabla de amortización -->
+    <div class="table-section">
+      <div class="table-header-row">
+        <span class="table-title">Tabla de Amortización</span>
+        <span class="table-badge" id="tableBadge">— cuotas</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cuota</th>
+              <th>Capital</th>
+              <th>Interés</th>
+              <th>Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td id="ftCuota">—</td>
+              <td id="ftCapital">—</td>
+              <td id="ftInteres">—</td>
+              <td>—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="formula-note">
+        <strong>Fórmula de amortización:</strong> M = P × [r(1+r)ⁿ] / [(1+r)ⁿ − 1] &nbsp;·&nbsp;
+        r = tasa anual ÷ 12 ÷ 100 &nbsp;·&nbsp; n = cantidad de meses
+      </div>
+    </div>
+
+  </div><!-- /results-section -->
+
+</div><!-- /page-wrap -->
+
+<script src="app.js"></script>
+</body>
+</html>
